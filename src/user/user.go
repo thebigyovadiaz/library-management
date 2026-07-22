@@ -10,10 +10,5 @@ type User struct {
 
 // NewUser creates a new User with the given details
 func NewUser(id, name, email string) *User {
-	return &User{
-		ID:            id,
-		Name:          name,
-		Email:         email,
-		BorrowedBooks: make([]string, 0),
-	}
+	return &User{id, name, email, make([]string, 0)}
 }

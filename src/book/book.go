@@ -11,11 +11,5 @@ type Book struct {
 
 // NewBook creates a new Book with the given details
 func NewBook(id, title, author, isbn string) *Book {
-	return &Book{
-		ID:        id,
-		Title:     title,
-		Author:    author,
-		ISBN:      isbn,
-		Available: true,
-	}
+	return &Book{id, title, author, isbn, true}
 }
