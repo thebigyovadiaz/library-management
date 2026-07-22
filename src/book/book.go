@@ -1,23 +1,19 @@
 package book
 
-import "fmt"
-
 type Book struct {
 	ID        string `json:"id"`
 	Title     string `json:"title"`
 	Author    string `json:"author"`
+	ISBN      string `json:"isbn"`
 	Available bool   `json:"available"`
 }
 
-func NewBook(id, title, author string) *Book {
+func NewBook(id, title, author, isbn string) *Book {
 	return &Book{
 		ID:        id,
 		Title:     title,
 		Author:    author,
+		ISBN:      isbn,
 		Available: true,
 	}
-}
-
-func (b *Book) String() string {
-	return fmt.Sprintf("[%s] %s by %s", b.ID, b.Title, b.Author)
 }

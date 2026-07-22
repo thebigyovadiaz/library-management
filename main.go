@@ -7,62 +7,71 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/thebigyovadiaz/library-management/src/book"
-	"github.com/thebigyovadiaz/library-management/src/user"
+	b "github.com/thebigyovadiaz/library-management/src/book"
+	l "github.com/thebigyovadiaz/library-management/src/library"
+	s "github.com/thebigyovadiaz/library-management/src/search"
 )
 
 func main() {
 	reader := bufio.NewReader(os.Stdin)
 
-	// Number of books
+	// Read number of books
 	numBooksStr, _ := reader.ReadString('\n')
 	numBooks, _ := strconv.Atoi(strings.TrimSpace(numBooksStr))
 
-	// Slice to store books
-	books := make([]*book.Book, 0)
+	// Create library
+	library := l.NewLibrary()
 
-	// Read each book's information and create Book objects using NewBook
-	for range numBooks {
+	// Read each book's details
+	for i := 0; i < numBooks; i++ {
 		id, _ := reader.ReadString('\n')
 		id = strings.TrimSpace(id)
 		title, _ := reader.ReadString('\n')
 		title = strings.TrimSpace(title)
 		author, _ := reader.ReadString('\n')
 		author = strings.TrimSpace(author)
+		isbn, _ := reader.ReadString('\n')
+		isbn = strings.TrimSpace(isbn)
 
-		// New book and add it to your slice
-		newBook := book.NewBook(id, title, author)
-		books = append(books, newBook)
+		book := b.NewBook(id, title, author, isbn)
+		library.AddBook(book)
 	}
 
-	// Number of users
-	numUsersStr, _ := reader.ReadString('\n')
-	numUsers, _ := strconv.Atoi(strings.TrimSpace(numUsersStr))
+	// Read number of searches
+	numSearchesStr, _ := reader.ReadString('\n')
+	numSearches, _ := strconv.Atoi(strings.TrimSpace(numSearchesStr))
 
-	// Slice to store users
-	users := make([]*user.User, 0)
+	// Process each search
+	for i := 0; i < numSearches; i++ {
+		searchType, _ := reader.ReadString('\n')
+		searchType = strings.TrimSpace(searchType)
+		query, _ := reader.ReadString('\n')
+		query = strings.TrimSpace(query)
 
-	// Read each user's information and create User objects using NewUser
-	for range numUsers {
-		id, _ := reader.ReadString('\n')
-		id = strings.TrimSpace(id)
-		name, _ := reader.ReadString('\n')
-		name = strings.TrimSpace(name)
-		email, _ := reader.ReadString('\n')
-		email = strings.TrimSpace(email)
+		// Search strategy based on searchType
+		var strategy s.Strategy
 
-		// New user and add it to your slice
-		newUser := user.NewUser(id, name, email)
-		users = append(users, newUser)
-	}
+		// Implement strategy selection
+		switch searchType {
+		case "title":
+			strategy = s.TitleSearch{}
+		case "author":
+			strategy = s.AuthorSearch{}
+		case "isbn":
+			strategy = s.ISBNSearch{}
+		}
 
-	// Each book's string representation
-	for _, book := range books {
-		fmt.Println(book.String())
-	}
+		results := library.Search(strategy, query)
+		fmt.Printf("Search by %s: %s\n", searchType, query)
 
-	// Each user's string representation
-	for _, user := range users {
-		fmt.Println(user.String())
+		if len(results) == 0 {
+			fmt.Println("No results")
+		} else {
+			var ids []string
+			for _, book := range results {
+				ids = append(ids, book.ID)
+			}
+			fmt.Println(strings.Join(ids, ","))
+		}
 	}
 }

@@ -1,23 +1,18 @@
 package user
 
-import "fmt"
-
 type User struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Email string `json:"email"`
+	ID            string   `json:"id"`
+	Name          string   `json:"name"`
+	Email         string   `json:"email"`
+	BorrowedBooks []string `json:"borrowed_books"`
 }
 
 // NewUser constructor
 func NewUser(id, name, email string) *User {
 	return &User{
-		ID:    id,
-		Name:  name,
-		Email: email,
+		ID:            id,
+		Name:          name,
+		Email:         email,
+		BorrowedBooks: make([]string, 0),
 	}
-}
-
-// Add a String() method
-func (u *User) String() string {
-	return fmt.Sprintf("User: %s (%s)", u.Name, u.Email)
 }
