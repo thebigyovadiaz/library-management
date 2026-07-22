@@ -1,5 +1,6 @@
 package book
 
+// Book represents a book in the library
 type Book struct {
 	ID        string `json:"id"`
 	Title     string `json:"title"`
@@ -8,6 +9,7 @@ type Book struct {
 	Available bool   `json:"available"`
 }
 
+// NewBook creates a new Book with the given details
 func NewBook(id, title, author, isbn string) *Book {
 	return &Book{
 		ID:        id,

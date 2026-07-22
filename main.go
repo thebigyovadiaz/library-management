@@ -9,21 +9,21 @@ import (
 
 	b "github.com/thebigyovadiaz/library-management/src/book"
 	l "github.com/thebigyovadiaz/library-management/src/library"
-	s "github.com/thebigyovadiaz/library-management/src/search"
+	u "github.com/thebigyovadiaz/library-management/src/user"
 )
 
 func main() {
 	reader := bufio.NewReader(os.Stdin)
 
+	// Create a new library
+	library := l.NewLibrary()
+
 	// Read number of books
 	numBooksStr, _ := reader.ReadString('\n')
 	numBooks, _ := strconv.Atoi(strings.TrimSpace(numBooksStr))
 
-	// Create library
-	library := l.NewLibrary()
-
 	// Read each book's details
-	for i := 0; i < numBooks; i++ {
+	for range numBooks {
 		id, _ := reader.ReadString('\n')
 		id = strings.TrimSpace(id)
 		title, _ := reader.ReadString('\n')
@@ -37,12 +37,33 @@ func main() {
 		library.AddBook(book)
 	}
 
+	// Read number of users
+	numUsersStr, _ := reader.ReadString('\n')
+	numUsers, _ := strconv.Atoi(strings.TrimSpace(numUsersStr))
+
+	for range numUsers {
+		id, _ := reader.ReadString('\n')
+		id = strings.TrimSpace(id)
+
+		name, _ := reader.ReadString('\n')
+		name = strings.TrimSpace(name)
+
+		email, _ := reader.ReadString('\n')
+		email = strings.TrimSpace(email)
+
+		user := u.NewUser(id, name, email)
+		library.AddUser(user)
+	}
+
+	// Convert library to JSON and print it
+	fmt.Println(library.ToJSON())
+
 	// Read number of searches
-	numSearchesStr, _ := reader.ReadString('\n')
+	/*numSearchesStr, _ := reader.ReadString('\n')
 	numSearches, _ := strconv.Atoi(strings.TrimSpace(numSearchesStr))
 
 	// Process each search
-	for i := 0; i < numSearches; i++ {
+	for range numSearches {
 		searchType, _ := reader.ReadString('\n')
 		searchType = strings.TrimSpace(searchType)
 		query, _ := reader.ReadString('\n')
@@ -73,5 +94,5 @@ func main() {
 			}
 			fmt.Println(strings.Join(ids, ","))
 		}
-	}
+	}*/
 }
