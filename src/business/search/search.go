@@ -3,7 +3,7 @@ package search
 import (
 	"strings"
 
-	b "github.com/thebigyovadiaz/library-management/src/book"
+	b "github.com/thebigyovadiaz/library-management/src/business/book"
 )
 
 // Strategy defines the interface for search strategies

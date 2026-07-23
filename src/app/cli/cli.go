@@ -3,8 +3,8 @@ package cli
 import (
 	"strings"
 
-	"github.com/thebigyovadiaz/library-management/src/cmd"
-	l "github.com/thebigyovadiaz/library-management/src/library"
+	"github.com/thebigyovadiaz/library-management/src/business/cmd"
+	l "github.com/thebigyovadiaz/library-management/src/business/library"
 )
 
 // CLI handles command-line interface operations

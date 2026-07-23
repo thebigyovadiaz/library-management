@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/thebigyovadiaz/library-management/src/cli"
-	l "github.com/thebigyovadiaz/library-management/src/library"
+	"github.com/thebigyovadiaz/library-management/src/app/cli"
+	l "github.com/thebigyovadiaz/library-management/src/business/library"
 )
 
 func main() {
