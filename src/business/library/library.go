@@ -5,10 +5,10 @@ import (
 	"errors"
 	"sort"
 
-	b "github.com/thebigyovadiaz/library-management/src/book"
-	d "github.com/thebigyovadiaz/library-management/src/data"
-	s "github.com/thebigyovadiaz/library-management/src/search"
-	u "github.com/thebigyovadiaz/library-management/src/user"
+	b "github.com/thebigyovadiaz/library-management/src/business/book"
+	d "github.com/thebigyovadiaz/library-management/src/business/data"
+	s "github.com/thebigyovadiaz/library-management/src/business/search"
+	u "github.com/thebigyovadiaz/library-management/src/business/user"
 )
 
 // Library manages books and users
@@ -124,7 +124,7 @@ func (l *Library) Borrow(userID, bookID string) error {
 		return errors.New("book not available")
 	}
 
-	book.Available = true
+	book.Available = false
 	user.BorrowedBooks = append(user.BorrowedBooks, book.ID)
 	return nil
 }

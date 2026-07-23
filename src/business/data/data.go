@@ -1,8 +1,8 @@
 package data
 
 import (
-	b "github.com/thebigyovadiaz/library-management/src/book"
-	u "github.com/thebigyovadiaz/library-management/src/user"
+	b "github.com/thebigyovadiaz/library-management/src/business/book"
+	u "github.com/thebigyovadiaz/library-management/src/business/user"
 )
 
 // LibraryData is a transfer object for JSON serialization

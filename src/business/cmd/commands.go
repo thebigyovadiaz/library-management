@@ -4,9 +4,9 @@ import (
 	"sort"
 	"strings"
 
-	b "github.com/thebigyovadiaz/library-management/src/book"
-	l "github.com/thebigyovadiaz/library-management/src/library"
-	u "github.com/thebigyovadiaz/library-management/src/user"
+	b "github.com/thebigyovadiaz/library-management/src/business/book"
+	l "github.com/thebigyovadiaz/library-management/src/business/library"
+	u "github.com/thebigyovadiaz/library-management/src/business/user"
 )
 
 // Command interface defines the Execute method for all commands
